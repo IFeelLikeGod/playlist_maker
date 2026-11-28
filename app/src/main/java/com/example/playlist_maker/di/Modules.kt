@@ -188,9 +188,8 @@ val presentationModule = module {
     }
 
     // PlayerViewModel с поддержкой избранного и плейлистов
-    viewModel { (previewUrl: String?, track: Track) ->
+    viewModel { (track: Track) ->
         PlayerViewModel(
-            previewUrl,
             track,
             get(),
             get(),

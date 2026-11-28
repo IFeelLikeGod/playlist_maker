@@ -94,6 +94,9 @@ class NewPlaylistFragment : Fragment() {
         }
         selectedCoverPath = filePath.absolutePath
 
+        binding.ivCover.background = null
+        binding.ivCover.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+
         Glide.with(this)
             .load(filePath)
             .transform(RoundedCorners(8))

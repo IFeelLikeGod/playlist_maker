@@ -9,6 +9,7 @@ import com.example.playlist_maker.domain.db.PlaylistsInteractor
 import com.example.playlist_maker.domain.models.Playlist
 import com.example.playlist_maker.domain.models.Track
 import com.example.playlist_maker.domain.player.usecase.PlayerInteractor
+import com.example.playlist_maker.presentation.util.SingleLiveEvent
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -16,7 +17,6 @@ import java.text.SimpleDateFormat
 import java.util.Locale
 
 class PlayerViewModel(
-    previewUrl: String?,
     private val track: Track,
     private val playerInteractor: PlayerInteractor,
     private val favoritesInteractor: FavoritesInteractor,
@@ -36,7 +36,7 @@ class PlayerViewModel(
     fun observePlaylists(): LiveData<List<Playlist>> = playlistLiveData
 
     // Состояние результата добавления трека в плейлист (Pair<Успешно, ИмяПлейлиста>)
-    private val playlistAddStateLiveData = MutableLiveData<Pair<Boolean, String>>()
+    private val playlistAddStateLiveData = SingleLiveEvent<Pair<Boolean, String>>()
     fun observePlaylistAddState(): LiveData<Pair<Boolean, String>> = playlistAddStateLiveData
 
     private var timerJob: Job? = null
@@ -51,6 +51,7 @@ class PlayerViewModel(
         }
 
         // Подготавливаем аудиоплеер
+        val previewUrl = track.previewUrl
         if (!previewUrl.isNullOrEmpty()) {
             playerInteractor.prepare(
                 url = previewUrl,

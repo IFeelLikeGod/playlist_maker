@@ -29,7 +29,7 @@ class AudioPlayerFragment : Fragment() {
     private lateinit var playlistsBottomSheetAdapter: PlaylistsBottomSheetAdapter
 
     private val viewModel: PlayerViewModel by viewModel {
-        parametersOf(track.previewUrl, track)
+        parametersOf(track)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -98,22 +98,32 @@ class AudioPlayerFragment : Fragment() {
             state = BottomSheetBehavior.STATE_HIDDEN
         }
 
-        bottomSheetBehavior.addBottomSheetCallback(object : BottomSheetBehavior.BottomSheetCallback() {
-            override fun onStateChanged(bottomSheet: View, newState: Int) {
-                when (newState) {
-                    BottomSheetBehavior.STATE_HIDDEN -> {
-                        binding.overlay.visibility = View.GONE
-                    }
-                    else -> {
-                        binding.overlay.visibility = View.VISIBLE
+        bottomSheetBehavior.addBottomSheetCallback(
+            object : BottomSheetBehavior.BottomSheetCallback() {
+
+                override fun onStateChanged(bottomSheet: View, newState: Int) {
+
+                    // Проверяем, существует ли ещё View фрагмента
+                    val currentBinding = _binding ?: return
+
+                    when (newState) {
+                        BottomSheetBehavior.STATE_HIDDEN -> {
+                            currentBinding.overlay.visibility = View.GONE
+                        }
+
+                        else -> {
+                            currentBinding.overlay.visibility = View.VISIBLE
+                        }
                     }
                 }
-            }
 
-            override fun onSlide(bottomSheet: View, slideOffset: Float) {
-                binding.overlay.alpha = (slideOffset + 1f) / 2f
+                override fun onSlide(bottomSheet: View, slideOffset: Float) {
+
+                    // Не обращаемся к binding после уничтожения View
+                    _binding?.overlay?.alpha = (slideOffset + 1f) / 2f
+                }
             }
-        })
+        )
 
         // Нажатие на кнопку добавления в плейлист
         binding.addToPlaylist.setOnClickListener {
@@ -123,8 +133,14 @@ class AudioPlayerFragment : Fragment() {
 
         // Нажатие на "Новый плейлист" в шторке
         binding.btnNewPlaylistBottomSheet.setOnClickListener {
+
             bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
-            findNavController().navigate(R.id.action_audioPlayerFragment_to_newPlaylistFragment)
+
+            if (findNavController().currentDestination?.id == R.id.audioPlayerFragment) {
+                findNavController().navigate(
+                    R.id.action_audioPlayerFragment_to_newPlaylistFragment
+                )
+            }
         }
 
         // Состояние аудиоплеера
