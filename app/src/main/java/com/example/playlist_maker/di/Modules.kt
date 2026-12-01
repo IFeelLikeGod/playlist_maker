@@ -42,7 +42,9 @@ import com.example.playlist_maker.domain.sharing.usecase.SharingInteractor
 import com.example.playlist_maker.domain.sharing.usecase.SharingInteractorImpl
 
 import com.example.playlist_maker.presentation.library.favorites.FavoritesViewModel
+import com.example.playlist_maker.presentation.library.playlists.EditPlaylistViewModel
 import com.example.playlist_maker.presentation.library.playlists.NewPlaylistViewModel
+import com.example.playlist_maker.presentation.library.playlists.PlaylistScreenViewModel
 import com.example.playlist_maker.presentation.library.playlists.PlaylistsViewModel
 import com.example.playlist_maker.presentation.player.PlayerViewModel
 import com.example.playlist_maker.presentation.search.SearchViewModel
@@ -207,5 +209,20 @@ val presentationModule = module {
 
     viewModel {
         NewPlaylistViewModel(get())
+    }
+
+    viewModel { (playlistId: Long) ->
+        PlaylistScreenViewModel(
+            get(),
+            get(),
+            playlistId
+        )
+    }
+
+    viewModel { (playlistId: Long) ->
+        EditPlaylistViewModel(
+            get(),
+            playlistId
+        )
     }
 }

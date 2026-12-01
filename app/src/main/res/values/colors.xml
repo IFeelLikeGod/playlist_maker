@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-
+    <color name="share_playlist_screen">#1A1B22</color>
     <color name="bg_screen">#FFFFFF</color>
     <color name="text_primary">#1A1B22</color>
+    <color name="text_primary_for_playlist">#1A1B22</color>
+    <color name="search_field_background_dark">#FFFFFF</color>
     <color name="icon_primary">#1A1B22</color>
     <color name="icon_secondary">#AEAFB4</color>
     <color name="search_field_bg">#EDEDED</color>

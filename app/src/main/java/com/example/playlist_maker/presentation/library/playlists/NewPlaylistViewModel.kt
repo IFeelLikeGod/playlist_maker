@@ -6,8 +6,8 @@ import com.example.playlist_maker.domain.db.PlaylistsInteractor
 import com.example.playlist_maker.domain.models.Playlist
 import kotlinx.coroutines.launch
 
-class NewPlaylistViewModel(
-    private val playlistsInteractor: PlaylistsInteractor
+open class NewPlaylistViewModel(
+    protected val playlistsInteractor: PlaylistsInteractor
 ) : ViewModel() {
 
     fun createPlaylist(name: String, description: String?, coverPath: String?) {

@@ -22,16 +22,16 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 import java.io.File
 import java.io.FileOutputStream
 
-class NewPlaylistFragment : Fragment() {
+open class NewPlaylistFragment : Fragment() {
 
-    private var _binding: FragmentNewPlaylistBinding? = null
-    private val binding get() = _binding!!
+    protected var _binding: FragmentNewPlaylistBinding? = null
+    protected val binding get() = _binding!!
 
-    private val viewModel: NewPlaylistViewModel by viewModel()
+    open val viewModel: NewPlaylistViewModel by viewModel()
 
-    private var selectedCoverPath: String? = null
+    protected var selectedCoverPath: String? = null
 
-    private val pickMedia =
+    protected val pickMedia =
         registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
             uri?.let { saveImageToPrivateStorage(it) }
         }
@@ -80,7 +80,7 @@ class NewPlaylistFragment : Fragment() {
         }
     }
 
-    private fun saveImageToPrivateStorage(uri: Uri) {
+    protected fun saveImageToPrivateStorage(uri: Uri) {
         val filePath = File(
             requireContext().getDir("playlist_covers", Context.MODE_PRIVATE),
             "cover_${System.currentTimeMillis()}.jpg"
@@ -103,7 +103,7 @@ class NewPlaylistFragment : Fragment() {
             .into(binding.ivCover)
     }
 
-    private fun confirmExitIfNeeded() {
+    open fun confirmExitIfNeeded() {
         val isNameNotEmpty = !binding.etName.text.isNullOrBlank()
         val isDescriptionNotEmpty = !binding.etDescription.text.isNullOrBlank()
         val isCoverSelected = selectedCoverPath != null

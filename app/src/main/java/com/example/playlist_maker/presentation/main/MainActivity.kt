@@ -23,7 +23,7 @@ class MainActivity : AppCompatActivity() {
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
             when (destination.id) {
-                R.id.audioPlayerFragment, R.id.newPlaylistFragment -> {
+                R.id.audioPlayerFragment, R.id.newPlaylistFragment, R.id.playlistScreenFragment, R.id.editPlaylistFragment -> {
                     bottomNavigationView.visibility = View.GONE
                 }
                 else -> {
