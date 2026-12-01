@@ -45,9 +45,9 @@ class FavoritesFragment : Fragment() {
     }
 
     private fun setupRecyclerView() {
-        trackAdapter = TrackAdapter { track ->
+        trackAdapter = TrackAdapter(onTrackClick = { track ->
             openAudioPlayer(track)
-        }
+        })
 
         binding.rvFavorites.apply {
             layoutManager = LinearLayoutManager(requireContext())

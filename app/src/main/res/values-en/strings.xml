@@ -55,6 +55,26 @@
     <string name="add_to_playlist">Add to playlist</string>
     <string name="added_to_playlist">Added to playlist %1$s</string>
     <string name="already_in_playlist">This track is already in playlist %1$s</string>
+    <string name="playlist_details_template">%1$s • %2$s</string>
+    <string name="edit_information">Edit info</string>
+    <string name="edit">Edit</string>
+    <string name="save">Save</string>
+    <string name="delete_playlist">Delete playlist</string>
+    <string name="delete_playlist_message">Do you want to delete playlist "%1$s"?</string>
+    <string name="no_tracks_to_share">This playlist has no tracks to share</string>
+    <string name="delete_track_title">Do you want to delete track?</string>
+    <string name="no">NO</string>
+    <string name="yes">YES</string>
+
+    <plurals name="minutes">
+        <item quantity="one">%d minute</item>
+        <item quantity="other">%d minutes</item>
+    </plurals>
+
+    <plurals name="tracks">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

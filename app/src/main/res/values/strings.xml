@@ -45,7 +45,7 @@
     <string name="year_label">Год</string>
     <string name="genre_label">Жанр</string>
     <string name="country_label">Страна</string>
-    <string name="playlist_is_empty">Вы не создали ни одного плейлиста</string>
+    <string name="playlist_is_empty">Вы не добавили ни одного трека</string>
     <string name="favorites">Избранные треки</string>
     <string name="playlists">Плейлисты</string>
     <string name="create">Создать</string>
@@ -59,6 +59,30 @@
     <string name="add_to_playlist">Добавить в плейлист</string>
     <string name="added_to_playlist">Добавлено в плейлист %1$s</string>
     <string name="already_in_playlist">Трек уже добавлен в плейлист %1$s</string>
+    <string name="playlist_details_template">%1$s • %2$s</string>
+    <string name="edit_information">Редактировать информацию</string>
+    <string name="edit">Редактировать</string>
+    <string name="save">Сохранить</string>
+    <string name="delete_playlist">Удалить плейлист</string>
+    <string name="delete_playlist_message">Хотите удалить плейлист «%1$s»?</string>
+    <string name="no_tracks_to_share">В этом плейлисте нет списка треков, которым можно поделиться</string>
+    <string name="delete_track_title">Хотите удалить трек?</string>
+    <string name="no">НЕТ</string>
+    <string name="yes">ДА</string>
+
+    <plurals name="minutes">
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+
+    <plurals name="tracks">
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d треков</item>
+    </plurals>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 

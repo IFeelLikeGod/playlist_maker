@@ -49,4 +49,72 @@ class PlaylistsRepositoryImpl(
             entities.map { playlistDbConvertor.map(it) }
         }
     }
+
+    override fun getPlaylistById(playlistId: Long): Flow<Playlist?> {
+        return appDatabase.playlistDao().getPlaylistById(playlistId).map { entity ->
+            entity?.let { playlistDbConvertor.map(it) }
+        }
+    }
+
+    override suspend fun getPlaylistTracks(trackIds: List<Long>): List<Track> {
+        if (trackIds.isEmpty()) return emptyList()
+        val entities = appDatabase.playlistDao().getTracksInPlaylist(trackIds)
+        val trackMap = entities.associateBy { it.trackId }
+        return trackIds.mapNotNull { id ->
+            trackMap[id]?.let { entity ->
+                Track(
+                    trackId = entity.trackId,
+                    trackName = entity.trackName,
+                    artistName = entity.artistName,
+                    trackTime = entity.trackTime,
+                    artworkUrl100 = entity.artworkUrl100,
+                    collectionName = entity.collectionName,
+                    releaseDate = entity.releaseDate,
+                    primaryGenreName = entity.primaryGenreName,
+                    country = entity.country,
+                    previewUrl = entity.previewUrl
+                )
+            }
+        }
+    }
+
+    override suspend fun deleteTrackFromPlaylist(playlistId: Long, trackId: Long) {
+        val playlistEntity = appDatabase.playlistDao().getPlaylistByIdSingle(playlistId) ?: return
+        val playlist = playlistDbConvertor.map(playlistEntity)
+
+        val updatedTrackIds = playlist.trackIds.filter { it != trackId }
+        val updatedPlaylist = playlist.copy(
+            trackIds = updatedTrackIds,
+            tracksCount = updatedTrackIds.size
+        )
+        appDatabase.playlistDao().updatePlaylist(playlistDbConvertor.map(updatedPlaylist))
+
+        val allPlaylists = appDatabase.playlistDao().getAllPlaylistsSingle()
+        val isTrackInAnyPlaylist = allPlaylists.any { entity ->
+            val p = playlistDbConvertor.map(entity)
+            p.trackIds.contains(trackId)
+        }
+
+        if (!isTrackInAnyPlaylist) {
+            appDatabase.playlistDao().deleteTrackFromTable(trackId)
+        }
+    }
+
+    override suspend fun deletePlaylist(playlistId: Long) {
+        val playlistEntity = appDatabase.playlistDao().getPlaylistByIdSingle(playlistId) ?: return
+        val playlist = playlistDbConvertor.map(playlistEntity)
+
+        appDatabase.playlistDao().deletePlaylist(playlistId)
+
+        val remainingPlaylists = appDatabase.playlistDao().getAllPlaylistsSingle()
+        val remainingTrackIdsInUse = remainingPlaylists.flatMap { entity ->
+            playlistDbConvertor.map(entity).trackIds
+        }.toSet()
+
+        playlist.trackIds.forEach { trackId ->
+            if (!remainingTrackIdsInUse.contains(trackId)) {
+                appDatabase.playlistDao().deleteTrackFromTable(trackId)
+            }
+        }
+    }
 }

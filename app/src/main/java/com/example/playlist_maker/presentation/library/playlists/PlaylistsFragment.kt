@@ -35,7 +35,13 @@ class PlaylistsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         playlistsAdapter = PlaylistsAdapter { playlist ->
-            // Click on playlist in Library fragment
+            val bundle = Bundle().apply {
+                putLong(PlaylistScreenFragment.ARG_PLAYLIST_ID, playlist.id)
+            }
+            findNavController().navigate(
+                R.id.action_libraryFragment_to_playlistScreenFragment,
+                bundle
+            )
         }
 
         binding.rvPlaylists.layoutManager = GridLayoutManager(requireContext(), 2)
